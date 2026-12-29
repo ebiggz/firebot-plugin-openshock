@@ -1,0 +1,26 @@
+
+
+<eos-container header="Shockers">
+    <multiselect-list
+        model="effect.shockerIds"
+        options="shockers"
+        settings="{ options: shockers }"
+    />
+    <div class="mt-2">
+        <firebot-button
+            text="Refresh Shockers"
+            size="small"
+            icon="fa-sync"
+            ng-click="loadShockers()"
+            disabled="loading"
+        />
+    </div>
+</eos-container>
+
+<eos-container header="Action" pad-top="true">
+    <firebot-radio-cards
+        options="actions"
+        ng-model="effect.action"
+        grid-columns="3"
+    ></firebot-radio-cards>
+</eos-container>

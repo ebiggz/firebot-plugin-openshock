@@ -1,8 +1,8 @@
 {
-  "name": "firebot-plugin-template",
-  "pluginOutputName": "starterPlugin",
+  "name": "firebot-plugin-openshock",
+  "pluginOutputName": "firebot-openshock",
   "version": "1.0.0",
-  "description": "A starter Firebot plugin",
+  "description": "Firebot plugin that adds an OpenShock integration",
   "main": "",
   "scripts": {
     "build": "tsdown",
@@ -19,7 +19,11 @@
     "jest": "^30.0.0",
     "ts-jest": "^29.4.0",
     "tsdown": "^0.22.0",
-    "typescript": "^5.9.0"
+    "typescript": "^5.9.0",
+    "electron": "^39.8.10"
+  },
+  "dependencies": {
+    "tiny-typed-emitter": "^2.1.0"
   },
   "volta": {
     "node": "24.10.0"

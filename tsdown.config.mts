@@ -29,7 +29,7 @@ export default defineConfig({
   },
   // Firebot provides the types library at runtime; never bundle it.
   deps: {
-    neverBundle: ["@crowbartools/firebot-types"],
+    neverBundle: ["@crowbartools/firebot-types", "electron"],
     alwaysBundle: [/./],
     onlyBundle: false
   },

@@ -1,0 +1,63 @@
+<eos-container header="Shocker">
+    <firebot-searchable-select
+        ng-model="effect.shockerId"
+        on-select="setSelectedShocker(item)"
+        placeholder="Select or search for a shocker..."
+        items="shockers"
+        item-name="name"
+    />
+    <div class="mt-2">
+        <firebot-button
+            text="Refresh Shockers"
+            size="small"
+            icon="fa-sync"
+            ng-click="loadShockers()"
+            disabled="loading"
+        />
+    </div>
+</eos-container>
+
+<eos-container header="Action" ng-if="selectedShocker" pad-top="true">
+    <firebot-form-group 
+        name="control-type" 
+        label="Type"
+    >
+        <firebot-dropdown
+            ng-model="effect.action"
+            options="controlTypesForSelectedShocker"
+            placeholder="Select action"
+            empty-message="No actions available"
+            option-toggling="false"
+        />
+    </firebot-form-group>
+
+    <firebot-form-group 
+        ng-if="effect.action != null && effect.action != 'Stop'"
+        name="control-intensity" 
+        label="Intensity" 
+        hint="Must be between 0 and 100%. Values outside this range will be clamped."
+    >
+        <firebot-input
+            input-title="%" 
+            model="effect.intensity"
+            placeholder-text="Enter intensity"
+            menu-position="under"
+            data-type="number"
+        />
+    </firebot-form-group>
+
+    <firebot-form-group 
+        ng-if="effect.action != null && effect.action != 'Stop'"
+        name="control-duration" 
+        label="Duration" 
+        hint="Must be between 0.3 and 30 seconds. Values outside this range will be clamped."
+    >
+        <firebot-input
+            input-title="Secs" 
+            model="effect.duration"
+            placeholder-text="Enter duration"
+            menu-position="under"
+            data-type="number"
+        />
+    </firebot-form-group>
+</eos-container>
